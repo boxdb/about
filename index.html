@@ -1241,6 +1241,118 @@
                 transform: scale(1.1) translateY(-0.05rem);
             }
 
+            /* ---------- Language switcher ---------- */
+            #lang-switcher {
+                position: fixed;
+                top: 0.75rem;
+                right: 0.75rem;
+                z-index: 10;
+                display: flex;
+                gap: 0.375rem;
+                transition: opacity 0.5s ease;
+            }
+
+            body.is-loading #lang-switcher {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            #lang-switcher button {
+                appearance: none;
+                -webkit-appearance: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 2rem;
+                padding: 0.25rem 0.4rem;
+                background-color: rgba(20,10,31,0.8);
+                border: 1px solid #5B00BA;
+                border-radius: 0.25rem;
+                opacity: 0.65;
+                transition: opacity 0.2s ease, background-color 0.2s ease;
+            }
+
+            #lang-switcher button img {
+                display: block;
+                height: 100%;
+                width: auto;
+                max-width: 2.4rem;
+                object-fit: contain;
+                pointer-events: none;
+            }
+
+            #lang-switcher button:hover {
+                opacity: 1;
+                background-color: #5B00BA;
+            }
+
+            #lang-switcher button[aria-pressed="true"] {
+                opacity: 1;
+                background-color: #7B00BA;
+                background-image: linear-gradient(0deg, #7B00BA 0%, rgba(91,0,186,0.012) 100%);
+                border-color: #B67BE8;
+            }
+
+            #lang-switcher button:focus-visible {
+                outline: 2px solid #B0DEFF;
+                outline-offset: 2px;
+            }
+
+            /* ---------- Ban records ---------- */
+            .records-list {
+                display: block;
+                padding: 0;
+            }
+
+            .records-list .record {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 0.1rem 0.6rem;
+                margin: 0.35rem 0;
+                padding: 0.3rem 0.6rem;
+                font-size: 0.8em;
+                line-height: 1.4;
+                border-left: 3px solid transparent;
+                border-radius: 0.25rem;
+            }
+
+            .records-list .rec-label {
+                min-width: 7.5em;
+                font-weight: 700;
+            }
+
+            .records-list .rec-date::before,
+            .records-list .rec-rel::before {
+                content: '-';
+                margin-right: 0.6rem;
+                opacity: 0.5;
+            }
+
+            .records-list .rec-rel {
+                opacity: 0.65;
+            }
+
+            .records-list .record.latest {
+                font-size: 0.95em;
+                background-color: rgba(148,96,189,0.25);
+                border-left-color: #9460BD;
+            }
+
+            .records-list .record.latest .rec-date,
+            .records-list .record.latest .rec-rel {
+                font-weight: 700;
+                opacity: 1;
+            }
+
+            @media (max-width: 480px) {
+                #lang-switcher {
+                    top: 0.5rem;
+                    right: 0.5rem;
+                }
+            }
+
             @media (max-width: 1920px) {
             }
 
@@ -1784,7 +1896,15 @@
             <symbol id="icon-49c7b76f0edfabe10e324ba1ac396f84" viewBox="0 0 40 40">
                 <path d="M36.5,12.7c0,.7-.7,1.1-1.3.8l-3-2.9-11.1,11.1c-.4.3-.8.5-1.3.2-.3-.1-1.6-1.5-1.8-1.7-.2-.3-.2-.7,0-1,3.3-3.5,7.8-7.8,11.2-11.2,0,0,0,0,.1,0h0c0,0-3.1-3.2-3.1-3.2-.4-.5,0-1.2.5-1.2h9.2c.3.2.5.4.5.8v8.6ZM20.9,9.1h-12.4c-1.5.2-2.5,1.3-2.6,2.8v18.5c0,1.3.9,2.5,2.3,2.7,6.8.2,13.6,0,20.4,0,1.5,0,2.6-1,2.8-2.5v-10.7c.2-1.4,2.1-1.5,2.4,0v10.8c-.2,2.6-2.4,4.7-4.9,4.8H8.4c-2.6-.2-4.7-2.3-4.9-4.9V11.7c.2-2.7,2.2-5,5-5h12.3c1.5.2,1.5,2.2,0,2.4Z"/>
             </symbol>
+                    <symbol id="icon-records-list" viewBox="0 0 40 40">
+                <path d="M6,8h5v5H6z M15,8h19v5H15z M6,17.5h5v5H6z M15,17.5h19v5H15z M6,27h5v5H6z M15,27h19v5H15z"/>
+            </symbol>
         </svg>
+        <nav id="lang-switcher" aria-label="Language">
+            <button type="button" data-lang="en" lang="en" title="English" aria-label="English" aria-pressed="true"><img src="assets/images/en.png" alt="EN" draggable="false"/></button>
+            <button type="button" data-lang="es" lang="es" title="Español" aria-label="Español" aria-pressed="false"><img src="assets/images/es.png" alt="ES" draggable="false"/></button>
+            <button type="button" data-lang="pt" lang="pt" title="Português" aria-label="Português" aria-pressed="false"><img src="assets/images/pt.png" alt="PT" draggable="false"/></button>
+        </nav>
         <div class="site-wrapper">
             <div class="site-main" role="main">
                 <div class="inner">
@@ -1805,7 +1925,7 @@
                                                         <title id="buttons02-icon-1-title">User</title>
                                                         <use xlink:href="#icon-added293106ea616175452e6eb0197f0"></use>
                                                     </svg>
-                                                    <span class="label">Privacy</span>
+                                                    <span class="label" data-i18n="nav.privacy">Privacy</span>
                                                 </a>
                                             </li>
                                             <li>
@@ -1814,16 +1934,25 @@
                                                         <title id="buttons02-icon-2-title">Information</title>
                                                         <use xlink:href="#icon-5df67a211ae41c4e5f96b6e0ea004ca3"></use>
                                                     </svg>
-                                                    <span class="label">Info</span>
+                                                    <span class="label" data-i18n="nav.info">Info</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#records" class="n03" role="button">
+                                                    <svg aria-labelledby="buttons02-icon-3-title">
+                                                        <title id="buttons02-icon-3-title">Ban Records</title>
+                                                        <use xlink:href="#icon-records-list"></use>
+                                                    </svg>
+                                                    <span class="label" data-i18n="nav.records">Ban Records</span>
                                                 </a>
                                             </li>
                                         </ul>
                                     </div>
                                     <div>
                                         <h2 id="text03" class="text-component instance-3 style-1">Boxd</h2>
-                                        <p id="text04" class="text-component instance-4 style-2">A bot that notifies when the SMM:WE servers stop working, and also manages Honeypots</p>
+                                        <p id="text04" class="text-component instance-4 style-2" data-i18n="home.description">A bot that notifies when the SMM:WE servers stop working, and also manages Honeypots</p>
                                         <hr id="divider01" class="divider-component instance-1">
-                                        <p id="text05" class="text-component instance-5 style-4">
+                                        <p id="text05" class="text-component instance-5 style-4" data-i18n-html="home.credits">
                                             Boxd is made by <a href="https://tonmpaz.vercel.app/" target="_blank">@tonmpaz</a>
                                             &amp; <a href="https://rentry.co/mithia" target="_blank">@mithiap</a>
                                         </p>
@@ -1832,27 +1961,17 @@
                             </div>
                         </div>
                     </section>
-                    <section id="privacy-section" data-title="Privacy Policy">
+                    <section id="privacy-section" data-title="Privacy Policy" data-i18n-title="privacy.title">
                         <div id="container03" class="container-component instance-3 default">
                             <div class="wrapper">
                                 <div class="inner">
-                                    <h2 id="text06" class="text-component instance-6">Privacy Policy</h2>
+                                    <h2 id="text06" class="text-component instance-6" data-i18n="privacy.title">Privacy Policy</h2>
                                     <p id="text07" class="text-component instance-7 style-3">
-                                        <span class="p">
-                                            <strong>Things we store</strong>
-											<br/>
-                                            • All Banners sent with /banner will be logged on our server</span>
-											<span class="p">
-                                            • If it detects your account was compromised, the contents of your message will be logged on our server</span>
-											<span class="p">
-                                            • Your username and ID will be temporarily saved for the banner</span>
-											<span class="p">
-											• If you are banned from /banner, your ID will be stored for that reason</span>
-                                        </span>
-                                        <span class="p">
-                                            <strong>What we dont store</strong>
-                                            <br/>• Everything else
-                                        </span>
+                                        <span class="p"><strong data-i18n="privacy.storeTitle">Things we store</strong><br/>• <span data-i18n="privacy.store1">All Banners sent with /banner will be logged on our server</span></span>
+                                        <span class="p">• <span data-i18n="privacy.store2">If it detects your account was compromised, the contents of your message will be logged on our server</span></span>
+                                        <span class="p">• <span data-i18n="privacy.store3">Your username and ID will be temporarily saved for the banner</span></span>
+                                        <span class="p">• <span data-i18n="privacy.store4">If you are banned from /banner, your ID will be stored for that reason</span></span>
+                                        <span class="p"><strong data-i18n="privacy.noStoreTitle">What we dont store</strong><br/>• <span data-i18n="privacy.noStore1">Everything else</span></span>
                                     </p>
                                     <ul id="buttons03" class="buttons-component instance-3 style-1">
                                         <li>
@@ -1861,7 +1980,7 @@
                                                     <title id="buttons03-icon-1-title">Link</title>
                                                     <use xlink:href="#icon-49c7b76f0edfabe10e324ba1ac396f84"></use>
                                                 </svg>
-                                                <span class="label">Back</span>
+                                                <span class="label" data-i18n="common.back">Back</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -1869,22 +1988,16 @@
                             </div>
                         </div>
                     </section>
-                    <section id="info-section" data-title="Information">
+                    <section id="info-section" data-title="Information" data-i18n-title="info.title">
                         <div id="container01" class="container-component instance-1 default">
                             <div class="wrapper">
                                 <div class="inner">
-                                    <h2 id="text01" class="text-component instance-1">Information</h2>
+                                    <h2 id="text01" class="text-component instance-1" data-i18n="info.title">Information</h2>
                                     <p id="text02" class="text-component instance-2 style-3">
-                                        <span class="p">
-                                            • The original art is made by <a href="https://x.com/Ch3rryBlussom/status/2006625868228210886" target="_blank">@Ch3rryBlussom</a> on Twitter, and edited by mithia
-                                        </span>
-                                        <span class="p">• You cannot add the bot to your server, it is only for Engine Kingdom.</span>
-                                        <span class="p">
-                                            • To use the <strong>/banner</strong>
-                                            command, you must be at least <strong>Level 30</strong>. You can use it on DMs if the #secret-chat is not unlocked<br/>
-                                            <span style="color: #9460BD">
-                                                • The banner can be changed every <strong>1 hour</strong>, and you can&#39;t change it 2 times in a row.
-                                            </span>
+                                        <span class="p">• <span data-i18n-html="info.art">The original art is made by <a href="https://x.com/Ch3rryBlussom/status/2006625868228210886" target="_blank">@Ch3rryBlussom</a> on Twitter, and edited by mithia</span></span>
+                                        <span class="p">• <span data-i18n="info.noAdd">You cannot add the bot to your server, it is only for Engine Kingdom.</span></span>
+                                        <span class="p">• <span data-i18n-html="info.banner">To use the <strong>/banner</strong> command, you must be at least <strong>Level 30</strong>. You can use it on DMs if the #secret-chat is not unlocked</span><br/>
+                                            <span style="color: #9460BD">• <span data-i18n-html="info.bannerCooldown">The banner can be changed every <strong>1 hour</strong>, and you can&#39;t change it 2 times in a row.</span></span>
                                         </span>
                                     </p>
                                     <ul id="buttons01" class="buttons-component instance-1 style-1">
@@ -1894,7 +2007,28 @@
                                                     <title id="buttons01-icon-1-title">Link</title>
                                                     <use xlink:href="#icon-49c7b76f0edfabe10e324ba1ac396f84"></use>
                                                 </svg>
-                                                <span class="label">Back</span>
+                                                <span class="label" data-i18n="common.back">Back</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="records-section" data-title="Ban Records" data-i18n-title="records.title">
+                        <div id="container04" class="container-component instance-1 default">
+                            <div class="wrapper">
+                                <div class="inner">
+                                    <h2 id="text08" class="text-component instance-1" data-i18n="records.heading">Boxd's Bans</h2>
+                                    <ul id="records-list" class="text-component style-3 records-list"></ul>
+                                    <ul id="buttons04" class="buttons-component instance-1 style-1">
+                                        <li>
+                                            <a href="#" class="n01" role="button">
+                                                <svg aria-labelledby="buttons04-icon-1-title">
+                                                    <title id="buttons04-icon-1-title">Link</title>
+                                                    <use xlink:href="#icon-49c7b76f0edfabe10e324ba1ac396f84"></use>
+                                                </svg>
+                                                <span class="label" data-i18n="common.back">Back</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -3569,6 +3703,257 @@
                     : "url('assets/images/bg.gif')";
 
                 document.documentElement.style.setProperty('--background-image', image);
+            })();
+        </script>
+
+        <script>
+            // =====================================================================
+            // Translations + language switcher + ban records
+            // =====================================================================
+            (function() {
+                var STORAGE_KEY = 'boxd-lang';
+                var BASE_TITLE = "Boxd's Website";
+
+                // locale = used for date / relative-time formatting
+                var LANGS = {
+                    pt: { locale: 'pt-BR', htmlLang: 'pt' },
+                    en: { locale: 'en', htmlLang: 'en' },
+                    es: { locale: 'es', htmlLang: 'es' }
+                };
+
+                // Keep the HTML tags (<a>, <strong>) inside the strings that have them.
+                // {n} in "records.bans" is replaced by the ban number.
+                // Any key missing from pt / es falls back to English.
+                var translations = {
+                    en: {
+                        "nav.privacy": "Privacy",
+                        "nav.info": "Info",
+                        "nav.records": "Records",
+                        "common.back": "Back",
+                        "home.description": "A bot that notifies when the SMM:WE servers stop working, and also manages the Honeypot (#the-thing)",
+                        "home.credits": "Boxd is made by <a href=\"https://tonmpaz.vercel.app/\" target=\"_blank\">@tonmpaz</a> &amp; <a href=\"https://rentry.co/mithia\" target=\"_blank\">@mithiap</a>",
+                        "privacy.title": "Privacy Policy",
+                        "privacy.storeTitle": "Things we store",
+                        "privacy.store1": "All Banners sent with /banner will be logged on our server",
+                        "privacy.store2": "If it detects your account was compromised, the contents of your message will be logged on our server",
+                        "privacy.store3": "Your username and ID will be temporarily saved for the banner",
+                        "privacy.store4": "If you are banned from /banner, your ID will be stored for that reason",
+                        "privacy.noStoreTitle": "What we dont store",
+                        "privacy.noStore1": "Everything else",
+                        "info.title": "Information",
+                        "info.art": "The original art is made by <a href=\"https://x.com/Ch3rryBlussom/status/2006625868228210886\" target=\"_blank\">@Ch3rryBlussom</a> on Twitter, and edited by mithia",
+                        "info.noAdd": "You cannot add the bot to your server, it is only for Engine Kingdom.",
+                        "info.banner": "To use the <strong>/banner</strong> command, you must be at least <strong>Level 30</strong>. You can use it on DMs if the #secret-chat is not unlocked",
+                        "info.bannerCooldown": "The banner can be changed every <strong>1 hour</strong>, and you can't change it 2 times in a row.",
+                        "records.title": "Records",
+                        "records.heading": "Boxd's Bans",
+                        "records.first": "1st Ban",
+                        "records.bans": "{n} Bans",
+                    },
+                    // TODO: translate - these are the English strings, copied as placeholders
+                    pt: {
+                        "nav.privacy": "Privacidade",
+                        "nav.info": "Info",
+                        "nav.records": "Recordes",
+                        "common.back": "Voltar",
+                        "home.description": "Um bot que notifica quando os servidores do SMM:WE parar de funcionar, e também gerencia o Honeypot (#the-thing)",
+                        "home.credits": "Boxd foi feito por <a href=\"https://tonmpaz.vercel.app/\" target=\"_blank\">@tonmpaz</a> &amp; <a href=\"https://rentry.co/mithia\" target=\"_blank\">@mithiap</a>",
+                        "privacy.title": "Política de Privacidade",
+                        "privacy.storeTitle": "Coisas que a gente salva",
+                        "privacy.store1": "Todos os banners enviados com /banner são salvos no nosso servidor",
+                        "privacy.store2": "Se o bot detectar que sua conta foi comprometida, os conteúdos da sua mensagem podem ser salvos no nosso servidor",
+                        "privacy.store3": "Seu nome e ID serão salvos temporariamente para o banner",
+                        "privacy.store4": "Se você for banido do /banner, seu ID vai ser salvo por esse motivo",
+                        "privacy.noStoreTitle": "Oque não salvamos",
+                        "privacy.noStore1": "Todo o resto",
+                        "info.title": "Informação",
+                        "info.art": "A arte original foi feita por <a href=\"https://x.com/Ch3rryBlussom/status/2006625868228210886\" target=\"_blank\">@Ch3rryBlussom</a> no Twitter, e editado por mithia",
+                        "info.noAdd": "Você não pode adicionar o bot no seu servidor, é apenas para Engine Kingdom.",
+                        "info.banner": "Para usar o comando <strong>/banner</strong>, você precisa ser pelo menos <strong>Nível 30</strong>. Você pode usar em DMs se o #secret-chat ainda não foi desbloqueado",
+                        "info.bannerCooldown": "O banner pode ser trocado à cada <strong>1 hora</strong>, e você não pode mudar 2 vezes seguidas.",
+                        "records.title": "Recordes",
+                        "records.heading": "Banimentos da Boxd",
+                        "records.first": "1° Ban",
+                        "records.bans": "{n} Bans",
+                    },
+                    // TODO: translate - these are the English strings, copied as placeholders
+                    es: {
+                        "nav.privacy": "Privacidad",
+                        "nav.info": "Info",
+                        "nav.records": "Récords",
+                        "common.back": "Volver",
+                        "home.description": "Un bot que notifica cuando los servidores de SMM:WE dejan de funcionar, y también gestiona el Honeypot (#the-thing)",
+                        "home.credits": "Boxd es hecho por <a href=\"https://tonmpaz.vercel.app/\" target=\"_blank\">@tonmpaz</a> &amp; <a href=\"https://rentry.co/mithia\" target=\"_blank\">@mithiap</a>",
+                        "privacy.title": "Política de privacidad",
+                        "privacy.storeTitle": "Lo que guardamos",
+                        "privacy.store1": "Todos los banners enviados con /banner se guardarán en nuestro servidor",
+                        "privacy.store2": "Si el bot detecta que tu cuenta ha sido comprometida, el contenido de tu mensaje se guardará en nuestro servidor",
+                        "privacy.store3": "Tu nombre de usuario e ID se guardarán temporalmente para el banner",
+                        "privacy.store4": "Si se te prohíbe usar /banner, tu ID se guardará por ese motivo",
+                        "privacy.noStoreTitle": "Lo que no guardamos",
+                        "privacy.noStore1": "Todo lo demás",
+                        "info.title": "Información",
+                        "info.art": "El arte original fue creado por <a href=\"https://x.com/Ch3rryBlussom/status/2006625868228210886\" target=\"_blank\">@Ch3rryBlussom</a> en Twitter, y editado por mithia",
+                        "info.noAdd": "No puedes añadir el bot a tu servidor, ya que es exclusivo de Engine Kingdom.",
+                        "info.banner": "Para usar el comando <strong>/banner</strong>, debes tener al menos el <strong>Nivel 30</strong>. Puedes usarlo por MD si el #secret-chat aún no está desbloqueado",
+                        "info.bannerCooldown": "El banner se puede cambiar cada <strong>1 hora</strong>, y no puedes cambiarlo dos veces seguidas.",
+                        "records.title": "Récords",
+                        "records.heading": "Baneos de Boxd",
+                        "records.first": "1.er baneo",
+                        "records.bans": "{n} baneos",
+                    }
+                };
+
+                // Ban records: n = label number (null = first ban), ts = epoch seconds
+                var BAN_RECORDS = [
+                    { n: null,   ts: 1781379600 },
+                    { n: '069',  ts: 1781891220 },
+                    { n: '100',  ts: 1782102900 },
+                    { n: '200',  ts: 1782945360 },
+                    { n: '300',  ts: 1783964340 },
+                    { n: '400',  ts: 1785160800 },
+                    { n: '500',  ts: 1786498200 },
+                    { n: '600',  ts: 1787614980 },
+                    { n: '700',  ts: 1788642000 },
+                    { n: '800',  ts: 1789598100 },
+                    { n: '900',  ts: 1790893800 },
+                    { n: '1000', ts: 1791743220 },
+                    { n: '1100', ts: 1792762140 },
+                    { n: '1200', ts: 1794005400 },
+                    { n: '1300', ts: 1795000020 },
+                    { n: '1400', ts: 1796863080 } // latest = highlighted (last item)
+                ];
+
+                var current = 'en';
+                var switcherButtons = document.querySelectorAll('#lang-switcher button');
+
+                function t(key, vars) {
+                    var s = translations[current] && translations[current][key];
+                    if (s === undefined)
+                        s = translations.en[key];
+                    if (s === undefined)
+                        return key;
+                    if (vars)
+                        s = s.replace(/\{(\w+)\}/g, function(m, k) {
+                            return (k in vars) ? vars[k] : m;
+                        });
+                    return s;
+                }
+
+                function relativeTime(ts) {
+                    var diff = ts - Math.floor(Date.now() / 1000);
+                    var abs = Math.abs(diff);
+                    var rtf = new Intl.RelativeTimeFormat(LANGS[current].locale, { numeric: 'auto' });
+                    if (abs < 60)
+                        return rtf.format(diff, 'second');
+                    if (abs < 3600)
+                        return rtf.format(Math.round(diff / 60), 'minute');
+                    if (abs < 86400)
+                        return rtf.format(Math.round(diff / 3600), 'hour');
+                    if (abs < 2592000)
+                        return rtf.format(Math.round(diff / 86400), 'day');
+                    if (abs < 31536000)
+                        return rtf.format(Math.round(diff / 2592000), 'month');
+                    return rtf.format(Math.round(diff / 31536000), 'year');
+                }
+
+                function updateRelativeTimes() {
+                    document.querySelectorAll('#records-list .rec-rel').forEach(function(el) {
+                        el.textContent = relativeTime(parseInt(el.dataset.ts, 10));
+                    });
+                }
+
+                function renderRecords() {
+                    var list = document.getElementById('records-list');
+                    if (!list)
+                        return;
+                    var dtf = new Intl.DateTimeFormat(LANGS[current].locale, { dateStyle: 'short', timeStyle: 'short' });
+                    list.textContent = '';
+                    BAN_RECORDS.forEach(function(r, i) {
+                        var li = document.createElement('li');
+                        li.className = 'record' + (i === BAN_RECORDS.length - 1 ? ' latest' : '');
+
+                        var label = document.createElement('span');
+                        label.className = 'rec-label';
+                        label.textContent = (r.n === null) ? t('records.first') : t('records.bans', { n: r.n });
+
+                        var date = document.createElement('time');
+                        date.className = 'rec-date';
+                        var d = new Date(r.ts * 1000);
+                        date.dateTime = d.toISOString();
+                        date.textContent = dtf.format(d);
+
+                        var rel = document.createElement('span');
+                        rel.className = 'rec-rel';
+                        rel.dataset.ts = r.ts;
+
+                        li.appendChild(label);
+                        li.appendChild(date);
+                        li.appendChild(rel);
+                        list.appendChild(li);
+                    });
+                    updateRelativeTimes();
+                }
+
+                function applyTranslations() {
+                    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                        el.textContent = t(el.dataset.i18n);
+                    });
+                    document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+                        el.innerHTML = t(el.dataset.i18nHtml);
+                    });
+                    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+                        el.dataset.title = t(el.dataset.i18nTitle);
+                    });
+                    renderRecords();
+
+                    // refresh the tab title for the section that is currently open
+                    var active = document.querySelector('section.active');
+                    document.title = (active && active.dataset.title) ? active.dataset.title + ' - ' + BASE_TITLE : BASE_TITLE;
+                }
+
+                function setLang(lang, persist) {
+                    if (!LANGS[lang])
+                        lang = 'en';
+                    current = lang;
+                    document.documentElement.lang = LANGS[lang].htmlLang;
+                    switcherButtons.forEach(function(b) {
+                        b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+                    });
+                    applyTranslations();
+                    if (persist) {
+                        try {
+                            localStorage.setItem(STORAGE_KEY, lang);
+                        } catch (e) {}
+                    }
+                }
+
+                switcherButtons.forEach(function(b) {
+                    b.addEventListener('click', function() {
+                        setLang(b.dataset.lang, true);
+                    });
+                });
+
+                // Priority: language the visitor picked before > browser language > English
+                function detectBrowserLang() {
+                    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage];
+                    for (var i = 0; i < prefs.length; i++) {
+                        if (!prefs[i])
+                            continue;
+                        var code = String(prefs[i]).toLowerCase().split('-')[0];
+                        if (LANGS[code])
+                            return code;
+                    }
+                    return 'en';
+                }
+
+                var saved = null;
+                try {
+                    saved = localStorage.getItem(STORAGE_KEY);
+                } catch (e) {}
+                setLang(LANGS[saved] ? saved : detectBrowserLang(), false);
+
+                setInterval(updateRelativeTimes, 30000);
             })();
         </script>
     </body>
